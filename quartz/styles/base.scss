@@ -130,14 +130,42 @@ a {
       padding: 0;
     }
 
+    // The tree view drawer. It never grows the page: on desktop it sticks
+    // below the action bar and scrolls within the window height, and on
+    // tablet/mobile it opens as a full-screen overlay that scrolls on its own.
     & .sidebar.left {
+      box-sizing: border-box;
       overflow-x: hidden;
-      overflow-y: scroll;
+      overflow-y: auto;
+      overscroll-behavior: contain;
       flex-shrink: 0;
       gap: 2rem;
-      transition: all 0.2s ease-out;
+      transition:
+        width 0.2s ease-out,
+        padding 0.2s ease-out,
+        visibility 0.2s;
       width: 0;
-      height: 100%;
+      visibility: hidden;
+      position: sticky;
+      top: $sidebarTop;
+      align-self: flex-start;
+      height: calc(100vh - #{$sidebarTop});
+      height: calc(100dvh - #{$sidebarTop});
+      padding-bottom: 2rem;
+
+      @media (max-width: $tabletBreakpoint) {
+        // abspos boxes honor align-self in modern browsers, so reset it
+        // or the drawer sizes to its content instead of the viewport
+        align-self: auto;
+        position: fixed;
+        top: $actionBarHeight;
+        left: 0;
+        bottom: 0;
+        height: auto;
+        z-index: 9;
+        background-color: var(--light);
+        padding-top: 1rem;
+      }
     }
 
     & .sidebar.left > * {
@@ -145,8 +173,10 @@ a {
     }
 
     & .sidebar.left.open {
-      width: 300px;
+      width: $sidePanelWidth + 32px;
       padding-left: 24px;
+      padding-right: 8px;
+      visibility: visible;
       @media (max-width: $tabletBreakpoint) {
         width: 100%;
       }
