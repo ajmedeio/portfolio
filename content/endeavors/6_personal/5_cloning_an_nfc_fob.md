@@ -22,12 +22,12 @@ I scanned the original fob with [NFC Tools PRO](https://play.google.com/store/ap
 | SAK | `0x00` |
 | Memory | 80 bytes, 20 pages of 4 bytes each |
 
-Mifare Ultralight is the low end of NXP's NFC chip family. No crypto auth, no challenge-response — just a UID and some data pages. It's used in transit cards, event wristbands, and apparently, apartment buildings that charge $50 per fob.
+Mifare Ultralight is the low end of NXP's NFC chip family. No crypto auth, no challenge-response, just a UID and some data pages. It's used in transit cards, event wristbands, and apparently, apartment buildings that charge $50 per fob.
 
 ## The Tools
 
-- **[Chameleon Ultra](https://chameleonultra.com/)** — An NFC emulator and reader that fits on a keychain. It can sniff communications between a reader and a tag, read tag memory, emulate tags, and write to magic cards. About $70.
-- **[MTools BLE](https://mtoolstec.com/)** — Companion app for the Chameleon Ultra. Connects via Bluetooth. This is what you use to read dumps, configure emulation slots, and write to cards.
+- **[Chameleon Ultra](https://chameleonultra.com/)**: an NFC emulator and reader that fits on a keychain. It can sniff communications between a reader and a tag, read tag memory, emulate tags, and write to magic cards. About $70.
+- **[MTools BLE](https://mtoolstec.com/)**: the companion app for the Chameleon Ultra. Connects via Bluetooth. This is what you use to read dumps, configure emulation slots, and write to cards.
 
 ## Step 1: Read the Original
 
@@ -69,17 +69,17 @@ After re-reading the dump using the MTools app's "Dump" tab and properly clickin
 
 From the sniff traces, the reader's protocol is straightforward:
 
-1. `WUPA` — wake up any nearby tag
-2. `ANTICOLL CL1` / `SELECT CL1` — get first half of 7-byte UID
-3. `ANTICOLL CL2` / `SELECT CL2` — get second half
-4. `READ page 0x04` — reads pages 04-07 (4 pages per READ command)
-5. `READ page 0x08` — reads pages 08-0B
+1. `WUPA`: wake up any nearby tag
+2. `ANTICOLL CL1` / `SELECT CL1`: get first half of 7-byte UID
+3. `ANTICOLL CL2` / `SELECT CL2`: get second half
+4. `READ page 0x04`: reads pages 04-07 (4 pages per READ command)
+5. `READ page 0x08`: reads pages 08-0B
 
 That's it. No `PWD_AUTH`, no `GET_VERSION`, no originality signature check. The reader just checks the UID and the data on pages 04-09. This is about as simple as NFC access control gets.
 
 ## Step 4: Buy the Right Blank Cards
 
-Not all blank NFC cards will work. You need **magic cards** — cards with rewritable UIDs. A regular NTAG or Ultralight card has its UID burned in at the factory and cannot be changed, so even if you write the correct data, the UID won't match and the reader will reject it.
+Not all blank NFC cards will work. You need **magic cards**, which are cards with rewritable UIDs. A regular NTAG or Ultralight card has its UID burned in at the factory and cannot be changed, so even if you write the correct data, the UID won't match and the reader will reject it.
 
 I evaluated a few options:
 
@@ -91,7 +91,7 @@ I evaluated a few options:
 
 I went with the **MTools Ultralight EV1 magic cards**. They're the same chip family as the original fob, which means identical ATQA, SAK, and memory layout. About $3 per card in bulk.
 
-One thing worth noting: the Chameleon identified my purchased cards as **Ultralight EV1 (41)** while the original fob was **EV1 (20)**. The number refers to the storage variant — EV1 (20) is the MF0UL11 with 48 bytes of user memory, and EV1 (41) is the MF0UL21 with 128 bytes. Since the reader only reads pages 04-0B, the extra pages on the larger card are ignored. No impact whatsoever.
+One thing worth noting: the Chameleon identified my purchased cards as **Ultralight EV1 (41)** while the original fob was **EV1 (20)**. The number refers to the storage variant. EV1 (20) is the MF0UL11 with 48 bytes of user memory, and EV1 (41) is the MF0UL21 with 128 bytes. Since the reader only reads pages 04-0B, the extra pages on the larger card are ignored. No impact whatsoever.
 
 ## Step 5: Write the Clone
 
@@ -106,11 +106,11 @@ I walked up to my apartment door, tapped the card, and heard the lock click open
 
 ## Lessons
 
-**Most access control is UID-only.** The reader in my building doesn't perform any cryptographic challenge. It reads a serial number and some static data bytes, and if they match what's in its database, the door opens. This is the NFC equivalent of checking someone's name against a guest list — no ID photo, no secret handshake.
+**Most access control is UID-only.** The reader in my building doesn't perform any cryptographic challenge. It reads a serial number and some static data bytes, and if they match what's in its database, the door opens. This is the NFC equivalent of checking someone's name against a guest list. No ID photo, no secret handshake.
 
 **Sniffing the protocol is essential.** Without capturing the actual reader-tag communication, I wouldn't have known that the reader only checks pages 04-09, doesn't use password authentication, and doesn't verify the chip's originality signature. This knowledge told me exactly which cards would work and which wouldn't.
 
-**The Chameleon Ultra is a fantastic tool.** Reading, emulating, sniffing, and writing — all from one device the size of a car key. The MTools app makes the workflow straightforward.
+**The Chameleon Ultra is a fantastic tool.** Reading, emulating, sniffing, and writing, all from one device the size of a car key. The MTools app makes the workflow straightforward.
 
 **Magic cards are cheap insurance.** For a few dollars each, I now have spare access cards for my apartment. They live in my wallet, my backpack, and my desk drawer. No more worrying about losing the one fob the building gave me.
 
