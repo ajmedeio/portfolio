@@ -9,11 +9,15 @@ Goal: Establish systems that rejuvenate and fulfill.
 
 Path: Systematically connect us with sources of awe, joy, and challenge.
 
-Hooray, you've stumbled upon Alexander (Alex) Medeiros' portfolio! This site serves as a public-facing chronicle of my projects, journal entries, and associations.
+Hey, you found me! I'm Alexander Medeiros, but please, call me Alex. This site is my public notebook. It holds the projects I've built, the places I've worked and taught, and a fair number of journal entries I probably should have kept to myself. I'm a software engineer by trade and a physicist by training, and I'm back at the University of Maryland for a master's in computer science, so expect a little of all of that.
 
-You'll find three main ways to navigate. First, use the `Tree View` by toggling the "hamburger" icon in the top-left. Second, use the `Graph View` located on the bottom of each page. Third, use the `Chronological View` located below the title of each page — it depicts each entry on a timeline with the current page highlighted. The `Tree View` is how the underlying files are organized and is a decent starting point, the `Graph View` provides some spatial awareness to each page and how it may connect to others, and the `Chronological View` places everything in temporal context.
+I wanted a portfolio I could actually wander through, so there are three ways to get around:
 
-So, please, have a look around, I'm particularly fond of the [[endeavors/index|Endeavors]] section where you'll find some of my works. Or, for a consolidated view of my experiences, check out my [[2_resume|Resume]].
+- **Tree View**: tap the "hamburger" icon in the top-left. This is how the files are organized underneath, and it's a decent place to start.
+- **Chronological View**: the timeline just below each page's title. It puts every entry in order and highlights the page you're on, so you can see what came before and after.
+- **Graph View**: at the bottom of each page. It shows how a page connects to the others, which is my favorite way to stumble onto something unexpected.
+
+So, have a look around. I'm particularly fond of the [[endeavors/index|Endeavors]] section, where most of my work lives. If you'd rather have it all in one place, my [[2_resume|Resume]] is the consolidated version.
 
 ---
 
